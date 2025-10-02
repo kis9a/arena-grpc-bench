@@ -1,0 +1,21 @@
+syntax = "proto3";
+
+package bench.v1;
+option go_package = "github.com/kis9a/arena-grpc-bench/gen/bench/v1;benchv1";
+
+message EchoRequest {
+  bytes payload = 1;         // 任意のバイト列
+  uint32 cpu_micros = 2;     // サーバ側で擬似CPU負荷(μs)をかける
+  uint32 clones = 3;         // レスポンス生成時に複製する回数（arena 検証用）
+}
+
+message EchoResponse {
+  bytes payload = 1;
+  string id = 2;             // 応答ID（UUID）
+  int64 server_unix_nano = 3;// サーバ受信時刻
+}
+
+service EchoService {
+  rpc Echo(EchoRequest) returns (EchoResponse);
+  rpc EchoStream(stream EchoRequest) returns (stream EchoResponse);
+}
